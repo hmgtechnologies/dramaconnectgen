@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hmgconcepts-saas-generator.vercel.app/sitemap.xml

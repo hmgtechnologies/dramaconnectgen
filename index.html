@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise SaaS Generator | HMG Concepts</title>
+    
+    <!-- SEO & Search Engine Tags -->
+    <meta name="description" content="Instantly generate a full-stack, SaaS Theatre & Drama Management platform. Powered by the HMG Concepts Ecosystem.">
+    <meta name="keywords" content="SaaS generator, full stack generator, theatre management software, drama department software, HMG Concepts, white-label software generator">
+    <meta name="author" content="HMG Concepts">
+    <meta name="robots" content="index, follow">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- JSZip for client-side archiving -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <!-- FileSaver for triggering downloads -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+
+    <style>
+        body { background-color: #f8fafc; font-family: system-ui, -apple-system, sans-serif; }
+        .glass-card { background: white; border-radius: 1.5rem; box-shadow: 0 20px 40px -10px rgba(0,0,0,0.05); border: 1px solid rgba(226, 232, 240, 0.8); }
+        .dc-input { width: 100%; padding: 0.75rem 1rem; border-radius: 0.75rem; border: 1px solid #cbd5e1; background: #f8fafc; font-size: 0.875rem; outline: none; transition: border-color 0.2s, box-shadow 0.2s; }
+        .dc-input:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1); background: #fff; }
+        .lbl { display: block; font-size: 0.75rem; font-weight: 700; color: #64748b; text-transform: uppercase; margin-bottom: 0.25rem; }
+    </style>
+</head>
+<body class="min-h-screen p-4 md:p-8 flex flex-col items-center">
+
+    <div class="max-w-2xl w-full">
+        
+        <div class="text-center mb-8 animate-fade-in">
+            <h1 class="text-4xl font-extrabold text-slate-800 tracking-tight mb-3">SaaS Platform Generator</h1>
+            <p class="text-slate-500">Instantly package a fully functional, offline-capable, enterprise management platform.</p>
+        </div>
+
+        <div class="glass-card p-6 md:p-10 mb-8">
+            <h2 class="text-xl font-bold text-slate-800 mb-6 border-b pb-4"><i class="fas fa-cogs text-blue-600 mr-2"></i> Client Configuration</h2>
+            
+            <form id="generator-form" class="space-y-5" onsubmit="event.preventDefault(); generateSaaS();">
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div>
+                        <label class="lbl">App Name (Full)</label>
+                        <input id="in-appname" class="dc-input" placeholder="e.g. ChristConnect Enterprise" required>
+                    </div>
+                    <div>
+                        <label class="lbl">App Name (Short)</label>
+                        <input id="in-appshort" class="dc-input" placeholder="e.g. ChristConnect" required>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="lbl">Organization Name</label>
+                    <input id="in-org" class="dc-input" placeholder="e.g. RCCG Province 10" required>
+                </div>
+
+                <div>
+                    <label class="lbl">Author / Developer</label>
+                    <input id="in-author" class="dc-input" placeholder="Your Name / Agency Name" required>
+                </div>
+
+                <div class="pt-4 border-t border-slate-100">
+                    <p class="text-xs font-bold text-slate-500 uppercase mb-4"><i class="fas fa-database text-green-600 mr-1"></i> Backend Connection (Supabase)</p>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <label class="lbl">Supabase Project URL</label>
+                            <input id="in-dburl" type="url" class="dc-input" placeholder="https://xxxxxx.supabase.co" required>
+                        </div>
+                        <div>
+                            <label class="lbl">Supabase Anon/Public Key</label>
+                            <input id="in-dbkey" type="text" class="dc-input" placeholder="eyJhbGciOiJIUzI1NiIsInR5..." required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-6">
+                    <button type="submit" id="btn-generate" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2">
+                        <i class="fas fa-magic"></i> Generate & Download Platform Code
+                    </button>
+                    <p id="status-msg" class="text-center text-sm font-bold mt-4 hidden"></p>
+                </div>
+            </form>
+        </div>
+
+        <!-- HMG Concepts Lead Gen Footer -->
+        <div class="glass-card p-8 text-center bg-gradient-to-b from-slate-50 to-white">
+            <i class="fas fa-rocket text-3xl text-indigo-500 mb-4 block"></i>
+            <h3 class="text-lg font-bold text-slate-800 mb-2">Powered by HMG CONCEPTS</h3>
+            <p class="text-sm text-slate-500 mb-4">Looking to build a custom enterprise platform, automated SaaS, or digital ecosystem? Our expert engineers are ready.</p>
+            <a href="https://hmgconcepts.pages.dev" target="_blank" rel="noopener" class="inline-block bg-indigo-50 text-indigo-600 font-bold px-6 py-2 rounded-full text-sm border border-indigo-100 hover:bg-indigo-600 hover:text-white transition">
+                Explore the Ecosystem &rarr;
+            </a>
+        </div>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
